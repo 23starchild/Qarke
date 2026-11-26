@@ -1923,7 +1923,9 @@ class ML_DSA:
         import hashlib as _hl
         hn = hash_name.replace("SHAKE-128", "SHAKE128").replace("SHAKE-256", "SHAKE256")
         if hn == "SHAKE128":
-            return _hl.shake_128(m).digest(64)
+            # FIPS 204 Sec. 5.4/7.3: PH(M) for SHAKE128 is 32 bytes (256 bits);
+            # SHAKE256 is 64 bytes (512 bits). Fixed 2026-11-26 (was 64).
+            return _hl.shake_128(m).digest(32)
         if hn == "SHAKE256":
             return _hl.shake_256(m).digest(64)
         _map = {
