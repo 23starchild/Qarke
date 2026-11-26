@@ -43,10 +43,25 @@ vectors as check #28.
 
 **Current KAT build** (`qarke_tunnel_v15.py`):
 
-- Size: 372,731 bytes · 4,296 lines
-- SHA-256: `ac35d65858089fe1942b2869a1dc2d97e42687f8a0850e222486a59cf135f13a`
+- Size: 372,885 bytes · 4,296 lines
+- SHA-256: `956d0a21a1d182c39179e69571a42bf5a00c788868d88b1bc96fb82f480ee639`
 - Handshake version: `HS_VERSION = 4`
-- Verified: `sha256sum` match on 2026-10-06
+- Verified: `sha256sum` match on 2026-11-26
+
+**Amendment 2026-11-26 — SHAKE-128 preHash fix:** NIST's ACVTS demo caught a
+real bug: `_prehash_digest` squeezed SHAKE-128 to 64 bytes; FIPS 204 §5.4/7.3
+fixes it at 32 bytes (SHAKE-256 stays 64). One line changed in the sealed
+build. The prior fingerprint (372,731 bytes, SHA-256
+`ac35d65858089fe1942b2869a1dc2d97e42687f8a0850e222486a59cf135f13a`) is archived
+as `qarke_tunnel_v15-pre-shake128-fix-2026-11-26.py`. Full self-test re-run
+28/28 PASS on the patched build 2026-11-26, including the 12 NIST ACVP
+ML-DSA-65 KATs. NIST ACVTS demo, fresh session: ML-DSA-65 sigGen 260/260 PASS.
+
+**Note:** the copy of `qarke_tunnel_v15.py` in this repository is the pre-fix
+build plus the PR #2 fix (line 3682): 372,827 bytes, SHA-256
+`c318794157dd33cb3faee72e6b82276440656a20f50c8b1a57a8be7b08304857`. It does not
+yet carry the 2026-11-26 SHAKE-128 fix. A fresh clone verifies against that
+hash; the sealed-build fingerprint above is for the KAT build on record.
 
 **Prior build** (phone-tested 2026-09-28):
 
@@ -60,7 +75,8 @@ vectors as check #28.
 |---|---|
 | ML-KEM-768/1024 vs NIST ACVP vectors | ✅ Verified 2026-09-24 |
 | ML-DSA-65 vs NIST ACVP vectors (all 4 modes) | ✅ Verified 2026-09-28 |
-| Full self-test, KAT build, local | ✅ 28/28 PASS 2026-09-28 |
+| ML-DSA-65 sigGen vs NIST ACVTS demo (fixed code) | ✅ 260/260 PASS 2026-11-26 |
+| Full self-test, KAT build, local | ✅ 28/28 PASS 2026-09-28; re-run 28/28 PASS 2026-11-26 (patched build) |
 | Self-test, prior build, on-device (Termux) | ✅ 27/27 PASS 2026-09-28 |
 | Self-test, KAT build, on-device (Termux) | ⏳ Build on device, output pending |
 | Third-party audit | ⏳ Not done |
@@ -70,13 +86,15 @@ vectors as check #28.
 
 ```bash
 sha256sum qarke_tunnel_v15.py
-# expect: ac35d65858089fe1942b2869a1dc2d97e42687f8a0850e222486a59cf135f13a
+# expect: 956d0a21a1d182c39179e69571a42bf5a00c788868d88b1bc96fb82f480ee639
 
 python3 qarke_tunnel_v15.py --self-test
 # expect: 28/28 PASS
 ```
 
-No dependencies beyond Python 3.10+ stdlib.
+The self-test needs PyNaCl and `cryptography` installed
+(`pip install pynacl cryptography`); the ML-DSA code itself uses only the
+standard library.
 
 ---
 
