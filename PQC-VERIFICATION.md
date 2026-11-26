@@ -57,11 +57,14 @@ as `qarke_tunnel_v15-pre-shake128-fix-2026-11-26.py`. Full self-test re-run
 28/28 PASS on the patched build 2026-11-26, including the 12 NIST ACVP
 ML-DSA-65 KATs. NIST ACVTS demo, fresh session: ML-DSA-65 sigGen 260/260 PASS.
 
-**Note:** the copy of `qarke_tunnel_v15.py` in this repository is the pre-fix
-build plus the PR #2 fix (line 3682): 372,827 bytes, SHA-256
-`c318794157dd33cb3faee72e6b82276440656a20f50c8b1a57a8be7b08304857`. It does not
-yet carry the 2026-11-26 SHAKE-128 fix. A fresh clone verifies against that
-hash; the sealed-build fingerprint above is for the KAT build on record.
+**Note:** the copy of `qarke_tunnel_v15.py` in this repository now carries the
+2026-11-26 SHAKE-128 fix: 372,981 bytes, SHA-256
+`6508f93fdcccee8859532b801b74b12335cd194dfdb5bad29bb9bdc9a9da3aa4`. It differs
+from the sealed KAT build by one line only (PR #2, `sock.settimeout(None)` in
+`do_connect`). A fresh clone verifies against that hash; the sealed-build
+fingerprint above is for the KAT build on record. Prior repo copy (pre-fix
+build plus PR #2): 372,827 bytes, SHA-256
+`c318794157dd33cb3faee72e6b82276440656a20f50c8b1a57a8be7b08304857`.
 
 **Prior build** (phone-tested 2026-09-28):
 
