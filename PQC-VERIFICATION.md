@@ -79,9 +79,10 @@ build plus PR #2): 372,827 bytes, SHA-256
 | ML-KEM-768/1024 vs NIST ACVP vectors | ✅ Verified 2026-09-24 |
 | ML-DSA-65 vs NIST ACVP vectors (all 4 modes) | ✅ Verified 2026-09-28 |
 | ML-DSA-65 sigGen vs NIST ACVTS demo (fixed code) | ✅ 260/260 PASS 2026-11-26 |
+| ML-DSA-65 sigVer vs NIST ACVTS demo (FIPS204) | ✅ 60/60 PASS 2026-11-26 |
 | Full self-test, KAT build, local | ✅ 28/28 PASS 2026-09-28; re-run 28/28 PASS 2026-11-26 (patched build) |
 | Self-test, prior build, on-device (Termux) | ✅ 27/27 PASS 2026-09-28 |
-| Self-test, KAT build, on-device (Termux) | ⏳ Build on device, output pending |
+| Self-test, repo build, on-device (Termux) | ✅ 28/28 PASS 2026-11-26 |
 | Third-party audit | ⏳ Not done |
 | ML-DSA identity auth (replaces Ed25519) | ⏳ Tracked, not implemented |
 
