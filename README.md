@@ -46,13 +46,13 @@ cd Qarke
 python3 qarke_tunnel_v15.py --self-test   # runs the 28-check suite
 ```
 
-Requires Python 3.10+ (stdlib only — no dependencies to install).
+Requires Python 3.10+. The ML-DSA code itself uses only the standard library; the self-test needs PyNaCl and `cryptography` installed (`pip install pynacl cryptography`).
 
 ## Honest limits
 
 - Research prototype. **Not production-ready**, not audited by a third party.
-- The newest build's on-device self-test output is pending; the 27/27 phone result
-  above belongs to the prior build.
+- On-device self-test, repository build (Termux): 28/28 PASS, November 26, 2026 —
+  including the 12 NIST ACVP ML-DSA-65 vectors.
 - Identity authentication is still classical Ed25519; the ML-DSA migration is tracked
   but not yet implemented.
 - If the endpoint is compromised, no cryptography saves it. Stated plainly.
