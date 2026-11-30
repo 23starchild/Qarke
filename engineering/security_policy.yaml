@@ -1,0 +1,29 @@
+schema_version: "1.0"
+protocol_invariants:
+  name: "QARKE"
+  version: "1.5"
+  framing: "variable-length, 4-byte big-endian length prefix, no padding"
+  max_frame_bytes: 4194304
+  aead: "ChaCha20-Poly1305"
+  kem_hybrid: ["X25519", "ML-KEM-768", "ML-KEM-1024"]
+  sig_hybrid: ["Ed25519", "ML-DSA-65"]
+  forbid_silent_parameter_mutation: true
+
+safeguards:
+  default_mode: "read-only"
+  allow_source_modification: false
+  allow_dependency_upgrade: false
+  allow_crypto_param_change: false
+  allow_protocol_version_change: false
+  hostile_testing:
+    require_explicit_flag: "--authorize-hostile"
+    allowed_bind_hosts: ["127.0.0.1", "::1", "AF_UNIX"]
+    forbid_external_targets: true
+  release_publish:
+    require_explicit_flag: "--authorize-release"
+
+reporting_rules:
+  statuses: ["PASS", "FAIL", "BLOCKED", "NOT TESTED"]
+  fail_on_any_security_failure: true
+  hide_failed_security_tests: false
+  require_coverage_gap_disclosure: true

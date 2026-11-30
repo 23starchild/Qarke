@@ -1,0 +1,1 @@
+# QARKE v1.5 Core Runtime: Pure Python 3.13 Standard Library (0 required third-party packages)

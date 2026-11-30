@@ -1,0 +1,77 @@
+schema_version: "1.0"
+executable: "./qarke"
+groups:
+  doctor:
+    description: "Environment, platform, and external security/build tool diagnostics"
+    mutating: false
+    hostile: false
+  inspect:
+    description: "Read-only repository, AST, module, protocol, crypto, and git inspection"
+    ops: ["all", "tree", "source", "modules", "interfaces", "constants", "protocol", "crypto", "config", "git", "changes"]
+    mutating: false
+    hostile: false
+  audit:
+    description: "Static analysis, secret detection, permissions, network boundary, and architecture audit"
+    ops: ["all", "static", "secrets", "permissions", "network", "input", "memory", "concurrency", "dependencies", "architecture", "report"]
+    mutating: false
+    hostile: false
+  test:
+    description: "Unit, integration, functional, positive, negative, boundary, regression, and compatibility tests"
+    ops: ["all", "unit", "integration", "functional", "positive", "negative", "boundary", "regression", "compatibility", "repeat"]
+    mutating: false
+    hostile: false
+  crypto:
+    description: "Cryptographic algorithm, parameter, nonce, KDF, domain-separation, tamper, and KAT validation"
+    ops: ["inspect", "algorithms", "parameters", "nonce", "kdf", "domain", "authentication", "replay", "tamper", "vectors"]
+    mutating: false
+    hostile: false
+  protocol:
+    description: "QARKE v1.5 4-byte BE framing, length-cap, serialization, and malformed packet validation"
+    ops: ["inspect", "version", "framing", "lengths", "serialization", "malformed", "truncated", "oversized", "compatibility", "mutation"]
+    mutating: false
+    hostile: false
+  hostile:
+    description: "Isolated local adversarial replay, duplicate, tamper, connection-hammer, and queue-exhaustion tests"
+    ops: ["all", "malformed", "replay", "duplicate", "tamper", "hammer", "queue", "rate-limit", "resource", "concurrent"]
+    mutating: false
+    hostile: true
+  fuzz:
+    description: "Bounded parser, packet, serialization, and ciphertext mutation fuzzing"
+    ops: ["all", "parser", "packet", "serialization", "ciphertext", "randomized", "duration", "corpus", "reproduce"]
+    mutating: false
+    hostile: true
+  stress:
+    description: "Concurrency, connection scaling, queue capacity, graceful shutdown, and recovery tests"
+    ops: ["workers", "connections", "queue", "shutdown", "recovery"]
+    mutating: false
+    hostile: true
+  bench:
+    description: "Throughput, latency, memory, and CPU benchmarking"
+    ops: ["all", "throughput", "latency", "memory", "cpu", "baseline", "compare"]
+    mutating: false
+    hostile: false
+  deps:
+    description: "Dependency inventory, outdated packages, CVE scanning, and license review"
+    ops: ["inventory", "outdated", "vulnerabilities", "licenses"]
+    mutating: false
+    hostile: false
+  docs:
+    description: "Documentation, protocol spec, security policy, changelog, and AGENTS.md consistency"
+    ops: ["check", "protocol", "security", "changelog", "agents"]
+    mutating: false
+    hostile: false
+  report:
+    description: "Consolidated JSON and Markdown engineering evidence generation"
+    ops: ["all", "security", "tests", "performance", "compatibility", "json"]
+    mutating: false
+    hostile: false
+  release:
+    description: "Release-readiness gate, manifest hashing, and final verification"
+    ops: ["check", "verify", "manifest"]
+    mutating: false
+    hostile: false
+  sweep:
+    description: "20-stage coordinated end-to-end verification pipeline"
+    ops: ["full"]
+    mutating: false
+    hostile: false

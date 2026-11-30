@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "QECM Execution Manifest",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "run_id",
+    "timestamp_utc",
+    "environment",
+    "overall_status",
+    "stages",
+    "findings",
+    "coverage_gaps"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0" },
+    "run_id": { "type": "string" },
+    "timestamp_utc": { "type": "string" },
+    "environment": {
+      "type": "object",
+      "required": ["platform", "arch", "is_termux", "python_version", "profile"]
+    },
+    "overall_status": {
+      "type": "string",
+      "enum": ["PASS", "FAIL", "BLOCKED", "NOT TESTED"]
+    },
+    "stages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["step", "name", "status", "duration_ms", "tool", "summary"],
+        "properties": {
+          "step": { "type": "integer" },
+          "name": { "type": "string" },
+          "status": { "type": "string", "enum": ["PASS", "FAIL", "BLOCKED", "NOT TESTED"] },
+          "duration_ms": { "type": "number" },
+          "tool": { "type": "string" },
+          "summary": { "type": "string" }
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "severity", "confidence", "file", "line", "evidence", "impact", "remediation", "status"]
+      }
+    },
+    "coverage_gaps": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}
